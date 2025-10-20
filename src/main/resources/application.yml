@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: ${JDBC_DATABASE_URL:jdbc:postgresql://ep-snowy-grass-a4jo7364-pooler.us-east-1.aws.neon.tech/Touknha?sslmode=require}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      idle-timeout: 30000
+      max-lifetime: 600000
+      keepalive-time: 300000
+      connection-timeout: 10000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  autoconfigure:
+
+flyway:
+  enabled: true
+  baseline-on-migrate: true
+
+openai:
+  api:
+    url: https://api.openai.com/v1/responses
+    key: ${OPENAI_API_KEY}
+
+cors:
+  origin: ${ALLOWED_ORIGINS}
